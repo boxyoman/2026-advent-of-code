@@ -2034,7 +2034,6 @@ nums := [2001]u16 {
 
 operate :: proc() -> (bool){
   for num in nums {
-    fmt.println(counts[num], num)
     count, r := intrinsics.overflow_add(counts[num], 1)
     counts[num] = count
     if r {
