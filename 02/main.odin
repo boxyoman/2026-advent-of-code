@@ -1,7 +1,6 @@
 package day2
 
 import "core:fmt"
-import "base:intrinsics"
 
 
 Waypoint :: enum u8 {
