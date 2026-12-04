@@ -32,8 +32,7 @@ fillField :: proc() {
   }
 }
 
-main :: proc () {
-  fillField()
+part1 :: proc () {
   count := 0
   for row,rowi in field {
     for i :u32 = 0; i < FieldMaxX; i += 1 {
@@ -55,4 +54,42 @@ main :: proc () {
     }
   }
   fmt.println(count)
+}
+
+
+part2 :: proc () {
+  count := 0
+  for row,rowi in field {
+    for coli :u32 = 0; coli < FieldMaxX; coli += 1 {
+      if coli in row {
+        for rowj := rowi; rowj < cast(int)FieldMaxY; rowj += 1 { // you could do smaller than FieldMaxY, but I'm not sure what that is
+          for colj :u32 = coli+1; colj < FieldMaxX; colj += 1 { // you could do smaller than FieldMaxX, but I'm not sure what that is
+            if colj in field[rowj] {
+              xdiff := cast(int)(colj - coli)
+              ydiff := rowj - rowi
+              x1 := cast(int)coli - ydiff
+              y1 := rowi + xdiff
+              if x1 < 0 || y1 < 0  || y1 >= cast(int)FieldMaxY{
+                continue
+              }
+              x2 := cast(int)colj - ydiff
+              y2 := cast(int)rowj + xdiff
+              if x2 < 0 || y2 < 0 || y2 >= cast(int)FieldMaxY {
+                continue
+              }
+              if cast(u32)x1 in field[y1] && cast(u32)x2 in field[y2] {
+                count += 1
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  fmt.println(count)
+}
+
+main :: proc () {
+  fillField()
+  part2()
 }
