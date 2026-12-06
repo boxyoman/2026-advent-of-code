@@ -4,7 +4,7 @@ import "core:fmt"
 
 
 Waypoint :: enum u8 {
-  red = 1,
+  red,
   orange,
   yellow,
   green,
