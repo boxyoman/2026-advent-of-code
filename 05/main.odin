@@ -33,12 +33,6 @@ Op :: union {
 }
 
 
-parse :: proc([]u8) -> []Op {
-  ops := make([dynamic]Op, 0, 30)
-
-  return ops[:]
-}
-
 toNum :: proc (str: []u8) -> i32 {
   result :i32 = 0
   for c in str {
