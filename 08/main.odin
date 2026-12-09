@@ -1,27 +1,31 @@
 package day8
 
 import "core:fmt"
+import vmem "core:mem/virtual"
 
-nextStr :: proc(oldStr: []u8, n: int) -> []u8{
-  toAdd := oldStr[n-1:n-1+n]
-  newStr := make([dynamic]u8, 0, len(oldStr) + len(toAdd))
+
+findR :: proc (
+  oldStr: []u8,
+  n: int,
+  start: int,
+  length: int,
+) -> []u8 {
+  str := make([dynamic]u8, 0, start+length+1)
   for c in oldStr {
-    append(&newStr, c)
-  }
-  #reverse for c in toAdd {
-    append(&newStr, c)
-  }
-  return newStr[:]
-}
-
-findR :: proc(oldStr: []u8, n: int, start: int, length: int) -> []u8 {
-  str := nextStr(oldStr, n)
-
-  if len(str) >= start + length {
-    return str[start-1:start-1+length]
+    append(&str, c)
   }
 
-  return findR(str, n+1, start, length)
+  n := 1
+  for len(str) <= start + length {
+    fmt.println(len(str))
+    toAdd := str[n-1:n-1+n]
+    #reverse for c in toAdd {
+      append(&str, c)
+    }
+    n += 1
+  }
+  return str[start-1:start-1+length]
+
 }
 
 find :: proc(seed: string, start: int, length: int) -> string{
@@ -29,7 +33,7 @@ find :: proc(seed: string, start: int, length: int) -> string{
 }
 
 main :: proc () {
-  pass := find("abcde", 60, 8)
-  // pass := find("bdmwrvhq", 1514, 16)
+  // pass := find("abcde", 60, 8)
+  pass := find("bdmwrvhq", 1514, 16)
   fmt.println(pass)
 }
